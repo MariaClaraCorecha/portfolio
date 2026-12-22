@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
@@ -11,6 +11,8 @@ interface Project {
   tech: string[];
   repo: string;
   site?: string;
+  /** Screenshot of the live site (800x500), served from public/projects. */
+  image?: string;
 }
 
 interface ProjectCategory {
@@ -40,6 +42,7 @@ export class Projects {
           tech: ['Angular', 'Angular Material', 'TypeScript', 'JavaScript', 'Google Cloud'],
           repo: 'https://github.com/MariaClaraCorecha/catworld',
           site: 'https://catworld-ten.vercel.app/',
+          image: 'projects/catworld.webp',
         },
         {
           title: 'Landing Page - Padaria',
@@ -48,6 +51,7 @@ export class Projects {
           tech: ['Angular', 'TypeScript'],
           repo: 'https://github.com/MariaClaraCorecha/landigpage-padaria',
           site: 'https://landigpage-padaria.vercel.app/',
+          image: 'projects/padaria.webp',
         },
         {
           title: 'HTTP Cats - Status HTTP com Gatos',
@@ -56,6 +60,7 @@ export class Projects {
           tech: ['Angular', 'TypeScript'],
           repo: 'https://github.com/MariaClaraCorecha/ladingpage-HTTPCats',
           site: 'https://ladingpage-http-cats.vercel.app/',
+          image: 'projects/http-cats.webp',
         },
         {
           title: 'Leitura - Leitor de PDF e EPUB',
@@ -64,6 +69,16 @@ export class Projects {
           tech: ['Angular', 'Angular Material', 'TypeScript', 'Arquitetura Limpa', 'Google Cloud'],
           repo: 'https://github.com/MariaClaraCorecha/livros',
           site: 'https://livros-silk.vercel.app/',
+          image: 'projects/livros.webp',
+        },
+        {
+          title: 'Landing Page - China',
+          description:
+            'Landing page educativa sobre a China, reunindo história, cultura, geografia, culinária, clima, moeda e música. Desenvolvida com React, TypeScript e Vite, conta com linha do tempo, filtro de pratos por culinária com receitas, player de áudio e quiz interativo. Organizada em módulos por tema, com conteúdo separado da apresentação e componentes de UI reutilizáveis.',
+          tech: ['React', 'TypeScript', 'Vite'],
+          repo: 'https://github.com/MariaClaraCorecha/China-ladingpage',
+          site: 'https://china-ladingpage.vercel.app/',
+          image: 'projects/china.webp',
         },
       ],
     },
@@ -105,4 +120,20 @@ export class Projects {
   ];
 
   readonly getTechIcon = getTechIcon;
+
+  private readonly expanded = signal<ReadonlySet<string>>(new Set());
+
+  isExpanded(title: string): boolean {
+    return this.expanded().has(title);
+  }
+
+  toggleDescription(title: string): void {
+    this.expanded.update((current) => {
+      const next = new Set(current);
+      if (!next.delete(title)) {
+        next.add(title);
+      }
+      return next;
+    });
+  }
 }
