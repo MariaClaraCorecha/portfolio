@@ -22,7 +22,7 @@ export class Education {
     {
       course: 'Ciência da Computação',
       institution: 'Faci Wyden - Batista Campos',
-      period: '2024 — previsão de conclusão no 1º semestre de 2028',
+      period: '2024 — previsão de conclusão em 2028',
       status: 'Em andamento',
       description:
         'Graduação com foco em desenvolvimento de software Full Stack, abrangendo lógica de programação, estruturas de dados, algoritmos, Programação Orientada a Objetos (POO), banco de dados relacionais (SQL), arquitetura de sistemas e engenharia de software.',
