@@ -8,19 +8,52 @@
     <h3 class="category-heading">
       <mat-icon>{{ category.icon }}</mat-icon>
       {{ category.name }}
+      <span class="category-count">{{ category.projects.length }} projetos</span>
     </h3>
     <div class="projects-grid">
       @for (project of category.projects; track project.title) {
         <mat-card class="project-card">
-          <div class="project-banner" aria-hidden="true">
-            <mat-icon>{{ project.site ? 'language' : 'terminal' }}</mat-icon>
-            <span class="project-kind">{{ project.site ? 'Online' : 'Código-fonte' }}</span>
-          </div>
+          @if (project.image) {
+            <!-- Decorative shortcut: the "Ver site" button is the accessible link. -->
+            <a
+              class="project-preview"
+              [href]="project.site"
+              target="_blank"
+              rel="noopener"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <img [src]="project.image" alt="" width="800" height="500" loading="lazy" />
+            </a>
+          } @else {
+            <div class="project-preview project-stack" aria-hidden="true">
+              @for (tech of project.tech; track tech) {
+                @let logo = getTechIcon(tech);
+                @if (logo.kind === 'logo') {
+                  <span class="stack-logo"><img [src]="logo.value" alt="" /></span>
+                }
+              }
+            </div>
+          }
           <mat-card-header>
             <mat-card-title>{{ project.title }}</mat-card-title>
           </mat-card-header>
           <mat-card-content>
-            <p>{{ project.description }}</p>
+            <p [id]="category.key + '-' + $index" [class.clamped]="!isExpanded(project.title)">
+              {{ project.description }}
+            </p>
+            <button
+              type="button"
+              class="read-more"
+              [attr.aria-expanded]="isExpanded(project.title)"
+              [attr.aria-controls]="category.key + '-' + $index"
+              [attr.aria-label]="
+                (isExpanded(project.title) ? 'Ler menos sobre ' : 'Ler mais sobre ') + project.title
+              "
+              (click)="toggleDescription(project.title)"
+            >
+              {{ isExpanded(project.title) ? 'Ler menos' : 'Ler mais' }}
+            </button>
             <mat-chip-set aria-label="Tecnologias">
               @for (tech of project.tech; track tech) {
                 @let icon = getTechIcon(tech);
