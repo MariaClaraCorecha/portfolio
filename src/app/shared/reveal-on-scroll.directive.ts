@@ -17,7 +17,9 @@ export class RevealOnScrollDirective {
             observer.disconnect();
           }
         },
-        { threshold: 0.15 },
+        // Based on the viewport, not on a share of the section: 15% of a very
+        // tall section can exceed a small phone's screen and never be reached.
+        { rootMargin: '0px 0px -15% 0px' },
       );
       observer.observe(element);
     });

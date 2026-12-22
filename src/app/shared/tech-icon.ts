@@ -13,6 +13,7 @@ const LOGO_MAP: Record<string, string> = {
   Angular: 'angular/angular-original',
   'Angular Material': 'angularmaterial/angularmaterial-original',
   React: 'react/react-original',
+  Vite: 'vitejs/vitejs-original',
   // The two-tone "original" cup is too thin at chip size; the solid glyph reads clearly.
   Java: 'java/java-plain',
   'Spring Boot': 'spring/spring-original',
