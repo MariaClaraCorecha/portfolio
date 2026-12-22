@@ -204,6 +204,9 @@
   font-family: 'Poppins', sans-serif;
   font-size: 1.75rem;
   font-weight: 700;
+  // .gradient-text only paints inside the line box; the inherited line-height
+  // is shorter than the glyphs and cut their tops off.
+  line-height: 1.3;
 }
 
 .stat-label {

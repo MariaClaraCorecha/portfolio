@@ -235,6 +235,12 @@ h3 {
     opacity 0.6s ease-out,
     transform 0.6s ease-out;
 
+  // Anchor links land on the shifted position; add the 24px back so the
+  // heading doesn't end up behind the sticky header once it slides in.
+  &:not(.revealed) {
+    scroll-margin-top: 112px;
+  }
+
   &.revealed {
     opacity: 1;
     transform: none;
